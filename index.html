@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TasteOps — журнал кофе для команды</title>
+    <meta name="title" content="TasteOps — журнал кофе для команды">
+    <meta name="description" content="Ежедневные записи, рецепты и контроль качества кофе в одном месте.">
+    <link rel="canonical" href="https://mnr2o3.github.io/tasteops-mvp/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TasteOps">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:url" content="https://mnr2o3.github.io/tasteops-mvp/">
+    <meta property="og:title" content="TasteOps — журнал кофе для команды">
+    <meta property="og:description" content="Ежедневные записи, рецепты и контроль качества кофе в одном месте.">
+    <meta property="og:image" content="https://mnr2o3.github.io/tasteops-mvp/assets/tasteops-telegram-preview-v2.png?v=20260615">
+    <meta property="og:image:secure_url" content="https://mnr2o3.github.io/tasteops-mvp/assets/tasteops-telegram-preview-v2.png?v=20260615">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="TasteOps: ежедневная запись, общий журнал, карточки кофе и рецепты">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TasteOps — журнал кофе для команды">
+    <meta name="twitter:description" content="Ежедневные записи, рецепты и контроль качества кофе в одном месте.">
+    <meta name="twitter:image" content="https://mnr2o3.github.io/tasteops-mvp/assets/tasteops-telegram-preview-v2.png?v=20260615">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="База кофе">
+        <div class="brand-block">
+          <div>
+            <p class="eyebrow">TasteOps</p>
+            <h1>Кофе для гостя</h1>
+          </div>
+          <span class="status-pill">MVP</span>
+        </div>
+
+        <label class="search-box">
+          <span>Поиск зерна</span>
+          <input id="searchInput" type="search" placeholder="Кения, Бразилия, мытая...">
+        </label>
+
+        <div class="coffee-list" id="coffeeList"></div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow" id="coffeeMeta">Кения / мытая обработка</p>
+            <h2 id="coffeeTitle">Кения Вамугума</h2>
+          </div>
+          <div class="top-actions" role="group" aria-label="Действия" hidden>
+            <button class="ghost-button" id="copyGuestButton" type="button" title="Скопировать описание">⧉</button>
+            <button class="primary-button" id="saveLogButton" type="button">Записать</button>
+          </div>
+        </section>
+
+        <section class="hero-strip">
+          <div class="profile-panel">
+            <div class="profile-grid">
+              <div>
+                <span>Регион</span>
+                <strong id="regionValue">Гатунду, Киамбу</strong>
+              </div>
+              <div>
+                <span>Обработка</span>
+                <strong id="processValue">Мытая</strong>
+              </div>
+              <div>
+                <span>Высота</span>
+                <strong id="altitudeValue">1700-1900</strong>
+              </div>
+              <div>
+                <span>Урожай</span>
+                <strong id="harvestValue">2025</strong>
+              </div>
+            </div>
+            <div class="descriptor-row" id="descriptorRow"></div>
+          </div>
+
+          <figure class="coffee-visual" hidden>
+            <img id="coffeeImage" src="assets/kenya-vamuguma-origin.jpeg" alt="Карточка кофе Кения Вамугума">
+          </figure>
+        </section>
+
+        <nav class="tabs" aria-label="Разделы">
+          <button class="tab is-active" type="button" data-tab="daily">Ежедневная запись</button>
+          <button class="tab" type="button" data-tab="shared">Общий журнал</button>
+          <button class="tab" type="button" data-tab="card">Карточка</button>
+        </nav>
+
+        <section class="tab-panel" id="generatorPanel">
+          <div class="work-grid">
+            <section class="tool-panel">
+              <div class="panel-heading">
+                <h3>Ввод бариста</h3>
+                <span id="roastDateLabel">обжарка: 2026-05-26</span>
+              </div>
+
+              <div class="field-group">
+                <label>
+                  Способ
+                  <select id="methodSelect"></select>
+                </label>
+                <label>
+                  Рецепт
+                  <select id="recipeSelect"></select>
+                </label>
+              </div>
+
+              <div class="recipe-box" id="recipeBox"></div>
+
+              <div class="slider-grid">
+                <label>
+                  <span>Кислотность</span>
+                  <input id="acidityInput" type="range" min="1" max="5" value="5">
+                  <strong id="acidityValue">5</strong>
+                </label>
+                <label>
+                  <span>Сладость</span>
+                  <input id="sweetnessInput" type="range" min="1" max="5" value="5">
+                  <strong id="sweetnessValue">5</strong>
+                </label>
+                <label>
+                  <span>Тело</span>
+                  <input id="bodyInput" type="range" min="1" max="5" value="3">
+                  <strong id="bodyValue">3</strong>
+                </label>
+                <label>
+                  <span>Горечь</span>
+                  <input id="bitternessInput" type="range" min="1" max="5" value="1">
+                  <strong id="bitternessValue">1</strong>
+                </label>
+              </div>
+
+              <label class="note-field">
+                Заметки смены
+                <textarea id="baristaNote" rows="4"></textarea>
+              </label>
+            </section>
+
+            <section class="result-panel">
+              <div class="panel-heading">
+                <h3>Подсказка</h3>
+                <span id="confidenceLabel">на основе карточки</span>
+              </div>
+
+              <div class="result-block">
+                <span>Возможный букет</span>
+                <p id="bouquetOutput"></p>
+              </div>
+              <div class="result-block">
+                <span>Аромат</span>
+                <p id="aromaOutput"></p>
+              </div>
+              <div class="result-block">
+                <span>Финиш</span>
+                <p id="finishOutput"></p>
+              </div>
+              <div class="guest-language">
+                <span>Гостевой язык</span>
+                <p id="guestOutput"></p>
+              </div>
+              <div class="selling-phrase">
+                <span>Как предложить</span>
+                <p id="sellingOutput"></p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="cardPanel">
+          <div class="card-layout">
+            <section class="text-panel">
+              <div class="panel-heading">
+                <h3>Карточка зерна</h3>
+                <span id="producerValue">кооператив Ритхо</span>
+              </div>
+              <dl class="fact-list" id="factList"></dl>
+              <div class="story-block">
+                <span>Коротко о кофе</span>
+                <p id="storyOutput"></p>
+              </div>
+            </section>
+            <section class="image-grid" id="imageGrid">
+              <button class="zoom-image" type="button" data-image-src="assets/kenya-vamuguma-origin.jpeg">
+                <img src="assets/kenya-vamuguma-origin.jpeg" alt="Описание происхождения Кения Вамугума">
+                <span>Открыть</span>
+              </button>
+              <button class="zoom-image" type="button" data-image-src="assets/kenya-vamuguma-recipe.jpeg">
+                <img src="assets/kenya-vamuguma-recipe.jpeg" alt="Рецепты Кения Вамугума">
+                <span>Открыть</span>
+              </button>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel is-active" id="dailyPanel">
+          <div class="daily-layout">
+            <section class="daily-form-panel">
+              <div class="panel-heading">
+                <h3>Запись дня</h3>
+                <span id="dailyDateLabel"></span>
+              </div>
+              <div class="daily-meta-grid">
+                <label>
+                  Точка
+                  <select id="dailyPointInput">
+                    <option value="">—</option>
+                    <option value="Марата">Марата</option>
+                    <option value="Другая точка">Другая точка</option>
+                  </select>
+                  <input id="dailyPointOtherInput" type="text" placeholder="Название точки" hidden>
+                </label>
+                <label>
+                  Бариста
+                  <input id="dailyBaristaInput" type="text" placeholder="Имя">
+                </label>
+                <label class="date-field">
+                  Дата заполнения
+                  <input id="dailyDateInput" type="date">
+                </label>
+              </div>
+
+              <div class="daily-slots" id="dailySlots"></div>
+
+              <div class="daily-actions">
+                <button class="primary-button" id="saveDailyButton" type="button">Сохранить запись дня</button>
+                <button class="ghost-text-button" id="resetDailyButton" type="button">Сбросить поля</button>
+                <span class="sync-status" id="syncStatus">записи пока сохраняются локально</span>
+              </div>
+            </section>
+
+            <section class="log-panel">
+              <div class="panel-heading">
+                <h3>Локальный журнал</h3>
+                <button class="ghost-text-button" id="clearDailyButton" type="button">Очистить</button>
+              </div>
+              <div id="dailyLogList" class="daily-log-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="sharedPanel">
+          <div class="shared-layout">
+            <section class="shared-summary" aria-label="Сводка общего журнала">
+              <div class="metric-panel">
+                <h3>Записей</h3>
+                <strong id="sharedTotal">0</strong>
+                <span>смен в базе</span>
+              </div>
+              <div class="metric-panel">
+                <h3>Бариста</h3>
+                <strong id="sharedBaristas">0</strong>
+                <span>участников теста</span>
+              </div>
+              <div class="metric-panel">
+                <h3>Точки</h3>
+                <strong id="sharedPoints">0</strong>
+                <span>локаций</span>
+              </div>
+            </section>
+
+            <section class="log-panel">
+              <div class="panel-heading">
+                <h3>Последние записи</h3>
+                <button class="ghost-text-button" id="refreshSharedButton" type="button">Обновить</button>
+              </div>
+              <div class="shared-filters">
+                <label>
+                  Точка
+                  <input id="sharedPointFilter" type="search" placeholder="Все точки">
+                </label>
+                <label>
+                  Бариста
+                  <input id="sharedBaristaFilter" type="search" placeholder="Все бариста">
+                </label>
+                <label>
+                  Зерно
+                  <input id="sharedCoffeeFilter" type="search" placeholder="Все зерно">
+                </label>
+                <label class="date-field">
+                  Дата
+                  <input id="sharedDateFilter" type="date">
+                </label>
+              </div>
+              <div id="sharedStatus" class="shared-status">общая база пока не подключена</div>
+              <div id="sharedLogList" class="shared-log-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="pilotPanel">
+          <div class="pilot-grid">
+            <section class="metric-panel">
+              <h3>Записи</h3>
+              <strong id="logCount">0</strong>
+              <span>локально в браузере</span>
+            </section>
+            <section class="metric-panel">
+              <h3>Последняя фраза</h3>
+              <p id="lastPhrase">Пока нет записей</p>
+            </section>
+            <section class="log-panel">
+              <div class="panel-heading">
+                <h3>История теста</h3>
+                <button class="ghost-text-button" id="clearLogButton" type="button">Очистить</button>
+              </div>
+              <div id="logList" class="log-list"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Закрыть">×</button>
+      <img id="lightboxImage" src="" alt="">
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
