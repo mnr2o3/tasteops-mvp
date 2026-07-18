@@ -173,12 +173,21 @@
         </section>
 
         <section class="tab-panel" id="cardPanel">
+          <section class="card-coffee-picker" aria-label="Выбор зерна для карточки">
+            <label class="search-box card-search-box">
+              <span>Поиск зерна</span>
+              <input id="cardSearchInput" type="search" placeholder="Кения, Бразилия, мытая...">
+            </label>
+            <div class="coffee-list card-coffee-list" id="cardCoffeeList"></div>
+          </section>
+
           <div class="card-layout">
             <section class="text-panel">
               <div class="panel-heading">
                 <h3>Карточка зерна</h3>
                 <span id="producerValue">кооператив Ритхо</span>
               </div>
+              <p class="card-coffee-name" id="cardCoffeeName">Кения Вамугума</p>
               <dl class="fact-list" id="factList"></dl>
               <div class="story-block">
                 <span>Коротко о кофе</span>

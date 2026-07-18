@@ -479,6 +479,78 @@ const coffees = [
     guestMetaphor: "темный шоколад, сухофрукты и пряная вишня",
     offerAngle: "плотный необычный кофе с шоколадом, сухофруктами и мягкой горчинкой",
   },
+  {
+    id: "brazil-flavio-reis",
+    name: "Бразилия Флавио Рейс",
+    country: "Бразилия",
+    region: "Трес-Понтас, Минас-Жерайс",
+    producer: "Fazenda Rancho Grande, Флавио Рейс",
+    process: "TWIST F-2",
+    varieties: "топазио, катуаи",
+    altitude: "уточнить",
+    harvest: "июнь-июль 2025",
+    roastDate: "уточнить",
+    score: "87,25",
+    importer: "Перископ",
+    image: "assets/brazil-flavio-reis-origin.jpeg",
+    images: ["assets/brazil-flavio-reis-origin.jpeg", "assets/brazil-flavio-reis-recipe.jpeg"],
+    bouquet: [
+      "ферментированный профиль",
+      "алкогольные ноты",
+      "сладость",
+      "плотное тело",
+      "чистая ферментация",
+      "солнечная сушка",
+    ],
+    aroma: ["ферментированный профиль", "сладость", "алкогольные ноты"],
+    finish: ["алкогольные ноты", "сладкое послевкусие", "ферментированный профиль"],
+    baseProfile: {
+      acidity: 3,
+      sweetness: 4,
+      body: 4,
+      bitterness: 1,
+      bodyText: "плотное",
+    },
+    recipes: [
+      {
+        id: "flavio-v60-pulse",
+        method: "V60",
+        name: "V60 импульсами",
+        dose: "16 г",
+        water: "265 г",
+        temperature: "93°",
+        grind: "EK43s 9 / EK43 9",
+        time: "1:40",
+        note: "Предсмачивание 40 г. В 0:30 долить до 105 г, в 1:00 до 210 г, в 1:30 до 235 г, в 1:40 до 265 г.",
+      },
+      {
+        id: "flavio-v60-one-pour",
+        method: "V60",
+        name: "V60 одно вливание",
+        dose: "16 г",
+        water: "270 г",
+        temperature: "93°",
+        grind: "EK43s 9 / EK43 9",
+        time: "1:10",
+        note: "Предсмачивание 40 г. В 0:30 влить до 270 г за 1:10.",
+      },
+      {
+        id: "flavio-aeropress",
+        method: "aeropress",
+        name: "Aeropress прямой",
+        dose: "16 г",
+        water: "220 г",
+        temperature: "93°",
+        grind: "EK43s 5 / EK43 5",
+        time: "1:25",
+        note: "Влить всю воду, помешать, закрыть в 25 секунд. Не сливать то, что накапало. Настаивать до 0:55, открыть, помешать, давить до 1:25. Пробовали 16 г / 225 г по тому же времени: во вкусе появляется больше алкогольных нот.",
+      },
+    ],
+    story:
+      "Бразилия с фермы Rancho Grande в Трес-Понтас, Минас-Жерайс. Лот TWIST F-2 от Перископа: ягоды провели 168 часов в нейлоновом полотне под солнцем. Профиль строится вокруг контролируемой ферментации, сладости, плотного тела и алкогольных нот.",
+    guestMetaphor: "ферментированная сладкая Бразилия с алкогольными нотами",
+    offerAngle: "необычную Бразилию с плотным телом и аккуратной ферментацией",
+  },
 ];
 
 const state = {
@@ -504,6 +576,8 @@ const methodOrder = ["эспрессо", "batch-фильтр", "V60", "Wilfa", "
 const elements = {
   searchInput: document.querySelector("#searchInput"),
   coffeeList: document.querySelector("#coffeeList"),
+  cardSearchInput: document.querySelector("#cardSearchInput"),
+  cardCoffeeList: document.querySelector("#cardCoffeeList"),
   coffeeMeta: document.querySelector("#coffeeMeta"),
   coffeeTitle: document.querySelector("#coffeeTitle"),
   regionValue: document.querySelector("#regionValue"),
@@ -532,6 +606,7 @@ const elements = {
   sellingOutput: document.querySelector("#sellingOutput"),
   copyGuestButton: document.querySelector("#copyGuestButton"),
   saveLogButton: document.querySelector("#saveLogButton"),
+  cardCoffeeName: document.querySelector("#cardCoffeeName"),
   producerValue: document.querySelector("#producerValue"),
   factList: document.querySelector("#factList"),
   storyOutput: document.querySelector("#storyOutput"),
@@ -740,8 +815,7 @@ function generate() {
   elements.sellingOutput.textContent = buildSellingPhrase(coffee, recipe, values);
 }
 
-function renderCoffeeList() {
-  const query = elements.searchInput.value.trim().toLowerCase();
+function coffeeListMarkup(query) {
   const filtered = coffees.filter((coffee) =>
     [coffee.name, coffee.country, coffee.region, coffee.process, coffee.bouquet.join(" ")]
       .join(" ")
@@ -749,7 +823,7 @@ function renderCoffeeList() {
       .includes(query)
   );
 
-  elements.coffeeList.innerHTML = filtered
+  return filtered
     .map(
       (coffee) => `
         <button class="coffee-item ${coffee.id === state.coffeeId ? "is-active" : ""}" type="button" data-coffee-id="${coffee.id}">
@@ -764,6 +838,11 @@ function renderCoffeeList() {
     .join("");
 }
 
+function renderCoffeeList() {
+  elements.coffeeList.innerHTML = coffeeListMarkup(elements.searchInput.value.trim().toLowerCase());
+  elements.cardCoffeeList.innerHTML = coffeeListMarkup(elements.cardSearchInput.value.trim().toLowerCase());
+}
+
 function renderProfile() {
   const coffee = getCoffee();
   elements.coffeeMeta.textContent = `${coffee.country} / ${coffee.process.toLowerCase()} обработка`;
@@ -775,6 +854,7 @@ function renderProfile() {
   elements.coffeeImage.src = coffee.image;
   elements.coffeeImage.alt = `Карточка кофе ${coffee.name}`;
   elements.roastDateLabel.textContent = `обжарка: ${coffee.roastDate}`;
+  elements.cardCoffeeName.textContent = coffee.name;
   elements.producerValue.textContent = coffee.producer;
   elements.storyOutput.textContent = coffee.story;
   elements.imageGrid.innerHTML = coffee.images
@@ -863,7 +943,7 @@ function ratingOptions() {
 }
 
 const weightChoices = ["", "легкий", "ниже среднего", "средний", "выше среднего", "плотный"];
-const textureChoices = ["", "гладкая", "округлая", "шелковистая", "обволакивающая", "бархатистая", "чайная", "суховатая", "другое"];
+const textureChoices = ["", "гладкая", "округлая", "шелковистая", "обволакивающая", "бархатистая", "шершавая", "водянистая", "вяжущая", "другое"];
 const balanceChoices = ["", "низкая", "ниже средней", "средняя", "выше средней", "высокая"];
 const grinderChoices = ["", "EK43", "EK43s"];
 const finishIntensityChoices = ["", "низкая", "ниже средней", "средняя", "выше средней", "высокая"];
@@ -1068,12 +1148,6 @@ function renderDailySlots() {
             Комментарий
             <textarea data-daily="note" rows="2" placeholder="Что получилось во вкусе, что поправить"></textarea>
           </label>
-          <div class="slot-suggestion" data-daily-suggestion>
-            <span>AI-подсказка для этой записи</span>
-            <p data-daily-output="descriptors"></p>
-            <p data-daily-output="guest"></p>
-            <p data-daily-output="sell"></p>
-          </div>
         </section>
       `;
     })
@@ -1113,9 +1187,6 @@ function getDailySlotControls(slotEl) {
     finishLength: slotEl.querySelector('[data-daily="finishLength"]'),
     finishDescriptors: slotEl.querySelector('[data-daily="finishDescriptors"]'),
     note: slotEl.querySelector('[data-daily="note"]'),
-    suggestionDescriptors: slotEl.querySelector('[data-daily-output="descriptors"]'),
-    suggestionGuest: slotEl.querySelector('[data-daily-output="guest"]'),
-    suggestionSell: slotEl.querySelector('[data-daily-output="sell"]'),
   };
 }
 
@@ -1209,7 +1280,6 @@ function updateDailySlot(slotEl, options = {}) {
   }
 
   controls.textureOtherField.classList.toggle("is-hidden", controls.texture.value !== "другое");
-  updateDailySuggestion(slotEl);
 }
 
 function weightFromBody(value) {
@@ -1263,39 +1333,6 @@ function textureFromCoffee(coffee) {
 
 function dailyTexture(controls) {
   return controls.texture.value === "другое" ? controls.textureOther.value.trim() : controls.texture.value;
-}
-
-function dailyValues(coffee, controls) {
-  return {
-    acidity: scoreFromBalance(controls.acidity.value, coffee.baseProfile.acidity),
-    sweetness: scoreFromBalance(controls.sweetness.value, coffee.baseProfile.sweetness),
-    body: bodyFromWeight(controls.weight.value, coffee.baseProfile.body),
-    bitterness: scoreFromBalance(controls.bitterness.value, coffee.baseProfile.bitterness),
-  };
-}
-
-function updateDailySuggestion(slotEl) {
-  const controls = getDailySlotControls(slotEl);
-  const coffee = coffees.find((item) => item.id === controls.coffee.value) || coffees[0];
-  const recipe = dailyRecipeOptions(coffee, controls.method.value).find((item) => item.id === controls.recipe.value) || {
-    method: controls.method.value,
-    name: controls.method.value,
-  };
-  const values = dailyValues(coffee, controls);
-  const noteWords = [controls.aroma.value, controls.bouquet.value, controls.finishDescriptors.value, controls.note.value]
-    .join(",")
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
-  const descriptors = [...new Set([...noteWords, ...pickDescriptors(coffee, values)])].slice(0, 8);
-  const textureValue = dailyTexture(controls);
-  const texture = textureValue ? ` Текстура: ${textureValue}.` : "";
-  const guestText = buildGuestLanguage(coffee, recipe, values, descriptors);
-  const sellText = buildSellingPhrase(coffee, recipe, values);
-
-  controls.suggestionDescriptors.textContent = `Дескрипторы: ${compactList(descriptors, 8)}.`;
-  controls.suggestionGuest.textContent = `Гостю: ${guestText}${texture} ${sellText}`;
-  controls.suggestionSell.textContent = "";
 }
 
 function resetDailyForm() {
@@ -1379,9 +1416,6 @@ function readDailyForm() {
       finishLength: controls.finishLength.value,
       finishDescriptors: controls.finishDescriptors.value,
       note: controls.note.value,
-      suggestionDescriptors: controls.suggestionDescriptors.textContent,
-      suggestionGuest: controls.suggestionGuest.textContent,
-      suggestionSell: controls.suggestionSell.textContent,
     };
   }).filter(slotHasData);
 
@@ -1515,9 +1549,9 @@ function dailyEntriesToRows(entries) {
       finishLength: slot.finishLength || "",
       finishDescriptors: slot.finishDescriptors || "",
       note: slot.note || "",
-      descriptors: slot.suggestionDescriptors || "",
-      guest: slot.suggestionGuest || "",
-      sell: slot.suggestionSell || "",
+      descriptors: "",
+      guest: "",
+      sell: "",
     }))
   );
 }
@@ -1614,6 +1648,16 @@ function dateRank(value) {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[char]));
+}
+
 function filterSharedGroups(groups) {
   const point = elements.sharedPointFilter.value.trim().toLowerCase();
   const barista = elements.sharedBaristaFilter.value.trim().toLowerCase();
@@ -1657,47 +1701,74 @@ function renderSharedLog() {
       ? '<div class="shared-entry"><p>Записей пока нет.</p></div>'
       : visibleGroups
           .slice(0, 40)
-          .map(
-            (group) => `
+          .map((group) => {
+            const slotsSummary = group.slots.map((slot) => `<p>${escapeHtml(slotSummary(slot))}</p>`).join("");
+            const slotsDetails = group.slots
+              .map((slot) => {
+                const methodMeta = [
+                  slot.dose,
+                  slot.water && `/ ${slot.water}`,
+                  slot.grind && `помол ${slot.grind}`,
+                  slot.grinder,
+                ]
+                  .filter(Boolean)
+                  .join(" · ");
+                const metrics = [
+                  slot.temperature && `температура ${slot.temperature}`,
+                  slot.time && `время ${slot.time}`,
+                  slot.acidity && `кислотность ${slot.acidity}`,
+                  slot.sweetness && `сладость ${slot.sweetness}`,
+                  slot.weight && `вес ${slot.weight}`,
+                  slot.texture && `текстура ${slot.texture}`,
+                  slot.bitterness && `горечь ${slot.bitterness}`,
+                ]
+                  .filter(Boolean)
+                  .join(" · ");
+                const finish = [
+                  slot.finishIntensity && `интенсивность ${slot.finishIntensity}`,
+                  slot.finishLength && `продолжительность ${slot.finishLength}`,
+                  slot.finishDescriptors,
+                ]
+                  .filter(Boolean)
+                  .join(" · ");
+
+                return `
+                        <section class="shared-slot">
+                          <div class="shared-slot-head">
+                            <strong>${escapeHtml(slot.slot || "Напиток")}</strong>
+                            <span>${escapeHtml(slot.coffee || "Зерно не указано")}</span>
+                          </div>
+                          <p><strong>${escapeHtml(slot.method || "способ ?")}</strong>${methodMeta ? ` · ${escapeHtml(methodMeta)}` : ""}</p>
+                          ${slot.roastDate ? `<p>Обжарка: ${escapeHtml(slot.roastDate)}</p>` : ""}
+                          ${slot.aroma ? `<p>Аромат: ${escapeHtml(slot.aroma)}</p>` : ""}
+                          ${slot.bouquet ? `<p>Букет: ${escapeHtml(slot.bouquet)}</p>` : ""}
+                          <p>${escapeHtml(metrics)}</p>
+                          ${finish ? `<p>Финиш: ${escapeHtml(finish)}</p>` : ""}
+                          ${slot.note ? `<p>${escapeHtml(slot.note)}</p>` : ""}
+                        </section>
+                      `;
+              })
+              .join("");
+
+            return `
               <article class="shared-entry">
                 <div class="shared-entry-head">
                   <div>
-                    <time>${group.date || "Дата не указана"} · ${group.point || "Точка не указана"}</time>
+                    <time>${escapeHtml(group.date || "Дата не указана")} · ${escapeHtml(group.point || "Точка не указана")}</time>
                     <h4>Запись дня</h4>
                   </div>
-                  <span>${group.barista || "Бариста"}</span>
+                  <span>${escapeHtml(group.barista || "Бариста")}</span>
                 </div>
                 <div class="shared-entry-summary">
-                  ${group.slots.map((slot) => `<p>${slotSummary(slot)}</p>`).join("")}
+                  ${slotsSummary}
                 </div>
                 <button class="slot-button" type="button" data-toggle-shared>Подробнее</button>
                 <div class="shared-slot-list" data-shared-details>
-                  ${group.slots
-                    .map(
-                      (slot) => `
-                        <section class="shared-slot">
-                          <div class="shared-slot-head">
-                            <strong>${slot.slot || "Напиток"}</strong>
-                            <span>${slot.coffee || "Зерно не указано"}</span>
-                          </div>
-                          <p><strong>${slot.method || "способ ?"}</strong>${slot.dose ? ` · ${slot.dose}` : ""}${slot.water ? ` / ${slot.water}` : ""}${slot.grind ? ` · помол ${slot.grind}` : ""}${slot.grinder ? ` · ${slot.grinder}` : ""}</p>
-                          ${slot.roastDate ? `<p>Обжарка: ${slot.roastDate}</p>` : ""}
-                          ${slot.aroma ? `<p>Аромат: ${slot.aroma}</p>` : ""}
-                          ${slot.bouquet ? `<p>Букет: ${slot.bouquet}</p>` : ""}
-                          <p>${[slot.temperature && `температура ${slot.temperature}`, slot.time && `время ${slot.time}`, slot.acidity && `кислотность ${slot.acidity}`, slot.sweetness && `сладость ${slot.sweetness}`, slot.weight && `вес ${slot.weight}`, slot.texture && `текстура ${slot.texture}`, slot.bitterness && `горечь ${slot.bitterness}`].filter(Boolean).join(" · ")}</p>
-                          ${slot.finishIntensity || slot.finishLength || slot.finishDescriptors ? `<p>Финиш: ${[slot.finishIntensity && `интенсивность ${slot.finishIntensity}`, slot.finishLength && `продолжительность ${slot.finishLength}`, slot.finishDescriptors].filter(Boolean).join(" · ")}</p>` : ""}
-                          ${slot.note ? `<p>${slot.note}</p>` : ""}
-                          ${slot.descriptors ? `<p>${slot.descriptors}</p>` : ""}
-                          ${slot.guest ? `<p>${slot.guest}</p>` : ""}
-                          ${slot.sell ? `<p>${slot.sell}</p>` : ""}
-                        </section>
-                      `
-                    )
-                    .join("")}
+                  ${slotsDetails}
                 </div>
               </article>
-            `
-          )
+            `;
+          })
           .join("");
 }
 
@@ -1707,33 +1778,54 @@ function renderDailyLog() {
     entries.length === 0
       ? '<div class="daily-entry"><p>Записей пока нет.</p></div>'
       : entries
-          .map(
-            (entry) => `
-              <article class="daily-entry">
-                <time>${entry.date || "Дата не указана"}</time>
-                <h4>${entry.point} · ${entry.barista}</h4>
-                <ul>
-                  ${entry.slots
-                    .map(
-                      (slot) => `
+          .map((entry) => {
+            const entryId = escapeHtml(entry.id || "");
+            const slots = entry.slots
+              .map((slot) => {
+                const line = [
+                  slot.coffee,
+                  slot.method,
+                  `${slot.dose || "дозировка ?"} / ${slot.water || "выход/вода ?"}`,
+                  slot.time,
+                  slot.grinder,
+                  slot.weight || slot.body ? `вес: ${slot.weight || weightFromBody(Number(slot.body))}` : "",
+                  slot.texture ? `текстура: ${slot.texture}` : "",
+                ]
+                  .filter(Boolean)
+                  .join(", ");
+                const finish = [
+                  slot.finishIntensity && `интенсивность ${slot.finishIntensity}`,
+                  slot.finishLength && `продолжительность ${slot.finishLength}`,
+                  slot.finishDescriptors,
+                ]
+                  .filter(Boolean)
+                  .join(" · ");
+
+                return `
                         <li>
-                          <strong>${slot.title}:</strong> ${slot.coffee}, ${slot.method}, ${slot.dose || "дозировка ?"} / ${slot.water || "выход/вода ?"}${slot.time ? `, ${slot.time}` : ""}${slot.grinder ? `, ${slot.grinder}` : ""}${slot.weight || slot.body ? `, вес: ${slot.weight || weightFromBody(Number(slot.body))}` : ""}${slot.texture ? `, текстура: ${slot.texture}` : ""}
-                          ${slot.aroma ? `<span>Аромат: ${slot.aroma}</span>` : ""}
-                          ${slot.bouquet ? `<span>Букет: ${slot.bouquet}</span>` : ""}
-                          ${slot.finishIntensity || slot.finishLength || slot.finishDescriptors ? `<span>Финиш: ${[slot.finishIntensity && `интенсивность ${slot.finishIntensity}`, slot.finishLength && `продолжительность ${slot.finishLength}`, slot.finishDescriptors].filter(Boolean).join(" · ")}</span>` : ""}
-                          ${slot.suggestionGuest ? `<span>${slot.suggestionGuest}</span>` : ""}
+                          <strong>${escapeHtml(slot.title || "Напиток")}:</strong> ${escapeHtml(line)}
+                          ${slot.aroma ? `<span>Аромат: ${escapeHtml(slot.aroma)}</span>` : ""}
+                          ${slot.bouquet ? `<span>Букет: ${escapeHtml(slot.bouquet)}</span>` : ""}
+                          ${finish ? `<span>Финиш: ${escapeHtml(finish)}</span>` : ""}
                         </li>
-                      `
-                    )
-                    .join("")}
+                      `;
+              })
+              .join("");
+
+            return `
+              <article class="daily-entry">
+                <time>${escapeHtml(entry.date || "Дата не указана")}</time>
+                <h4>${escapeHtml(entry.point || "Точка не указана")} · ${escapeHtml(entry.barista || "Бариста")}</h4>
+                <ul>
+                  ${slots}
                 </ul>
                 <div class="entry-actions">
-                  <button class="slot-button" type="button" data-edit-daily="${entry.id}">Редактировать</button>
-                  <button class="slot-button" type="button" data-delete-daily="${entry.id}">Удалить</button>
+                  <button class="slot-button" type="button" data-edit-daily="${entryId}">Редактировать</button>
+                  <button class="slot-button" type="button" data-delete-daily="${entryId}">Удалить</button>
                 </div>
               </article>
-            `
-          )
+            `;
+          })
           .join("");
 }
 
@@ -1779,7 +1871,6 @@ function applyDailyEntry(entry) {
     controls.finishLength.value = slot.finishLength || "";
     controls.finishDescriptors.value = slot.finishDescriptors || "";
     controls.note.value = slot.note;
-    updateDailySuggestion(slotEl);
   });
 }
 
@@ -1794,9 +1885,9 @@ function renderLog() {
           .map(
             (entry) => `
               <article class="log-entry">
-                <time>${entry.date}</time>
-                <p><strong>${entry.coffee}</strong> · ${entry.recipe}</p>
-                <p>${entry.phrase}</p>
+                <time>${escapeHtml(entry.date || "")}</time>
+                <p><strong>${escapeHtml(entry.coffee || "")}</strong> · ${escapeHtml(entry.recipe || "")}</p>
+                <p>${escapeHtml(entry.phrase || "")}</p>
               </article>
             `
           )
@@ -1804,6 +1895,7 @@ function renderLog() {
 }
 
 function renderTabs() {
+  document.body.dataset.activeTab = state.tab;
   document.querySelectorAll(".tab").forEach((tab) => {
     tab.classList.toggle("is-active", tab.dataset.tab === state.tab);
   });
@@ -1823,17 +1915,28 @@ function renderAll() {
   renderTabs();
 }
 
-elements.searchInput.addEventListener("input", renderCoffeeList);
-
-elements.coffeeList.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-coffee-id]");
-  if (!button) return;
-  state.coffeeId = button.dataset.coffeeId;
+function selectCoffee(coffeeId) {
+  state.coffeeId = coffeeId;
   const coffee = getCoffee();
   state.recipeId = getRecipes(coffee)[0].id;
   setSlidersFromCoffee(coffee);
   elements.baristaNote.value = "";
   renderAll();
+}
+
+elements.searchInput.addEventListener("input", renderCoffeeList);
+elements.cardSearchInput.addEventListener("input", renderCoffeeList);
+
+elements.coffeeList.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-coffee-id]");
+  if (!button) return;
+  selectCoffee(button.dataset.coffeeId);
+});
+
+elements.cardCoffeeList.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-coffee-id]");
+  if (!button) return;
+  selectCoffee(button.dataset.coffeeId);
 });
 
 elements.methodSelect.addEventListener("change", () => {
@@ -1909,13 +2012,11 @@ elements.dailySlots.addEventListener("change", (event) => {
     controls.textureOtherField.classList.toggle("is-hidden", controls.texture.value !== "другое");
     if (controls.texture.value !== "другое") controls.textureOther.value = "";
   }
-  updateDailySuggestion(slotEl);
 });
 
 elements.dailySlots.addEventListener("input", (event) => {
   const slotEl = event.target.closest(".daily-slot");
   if (!slotEl) return;
-  updateDailySuggestion(slotEl);
 });
 
 elements.dailyPointInput.addEventListener("change", () => {

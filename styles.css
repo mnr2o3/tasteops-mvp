@@ -122,6 +122,10 @@ button {
   padding: 12px 13px;
 }
 
+.card-coffee-picker {
+  display: none;
+}
+
 .coffee-list {
   display: grid;
   gap: 10px;
@@ -151,6 +155,26 @@ button {
 .coffee-item span {
   color: #c7beaa;
   font-size: 12px;
+}
+
+.card-coffee-picker .coffee-item {
+  border-color: rgba(247, 240, 223, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7f0df;
+}
+
+.card-coffee-picker .coffee-item.is-active {
+  border-color: var(--tea);
+  background: rgba(201, 164, 75, 0.18);
+}
+
+.card-coffee-picker .coffee-item span {
+  color: #c7beaa;
+}
+
+.card-coffee-picker .mini-tags em {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f2ead9;
 }
 
 .mini-tags {
@@ -365,6 +389,14 @@ button {
   color: var(--muted);
   font-size: 12px;
   font-weight: 800;
+}
+
+.card-coffee-name {
+  margin: -6px 0 14px;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.18;
 }
 
 .field-group {
@@ -727,33 +759,6 @@ button {
   margin-top: 10px;
 }
 
-.slot-suggestion {
-  display: grid;
-  gap: 7px;
-  margin-top: 12px;
-  border: 1px solid #d8e6d2;
-  border-radius: 8px;
-  background: #f4faf0;
-  padding: 11px;
-}
-
-.slot-suggestion span {
-  color: var(--green-dark);
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.slot-suggestion p {
-  margin: 0;
-  color: var(--ink);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.slot-suggestion p:empty {
-  display: none;
-}
-
 .daily-actions {
   display: flex;
   align-items: center;
@@ -1017,6 +1022,7 @@ button {
   }
 
   .sidebar {
+    display: none;
     order: 2;
     min-height: auto;
   }
@@ -1027,6 +1033,31 @@ button {
 
   .coffee-list {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .card-coffee-picker {
+    display: grid;
+    gap: 12px;
+    border: 1px solid rgba(247, 240, 223, 0.16);
+    border-radius: 8px;
+    background: #292722;
+    color: #f7f0df;
+    padding: 14px;
+  }
+
+  .card-search-box {
+    color: #d9d1c1;
+  }
+
+  .card-search-box input {
+    border-color: rgba(247, 240, 223, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff7e8;
+  }
+
+  .card-coffee-list {
+    max-height: 320px;
+    overflow: auto;
   }
 
   .profile-grid,
@@ -1088,6 +1119,48 @@ button {
     .fact-list,
     .image-grid {
     grid-template-columns: 1fr;
+  }
+
+  body[data-active-tab="card"] .topbar {
+    display: flex;
+    min-height: auto;
+  }
+
+  body[data-active-tab="card"] .hero-strip {
+    display: grid;
+  }
+
+  body[data-active-tab="card"] .topbar h2 {
+    font-size: 30px;
+    line-height: 1.05;
+  }
+
+  body[data-active-tab="card"] .profile-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  body[data-active-tab="card"] .profile-panel {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  body[data-active-tab="card"] .profile-grid div {
+    min-height: 66px;
+    padding: 9px;
+  }
+
+  body[data-active-tab="card"] .profile-grid span {
+    font-size: 11px;
+  }
+
+  body[data-active-tab="card"] .profile-grid strong {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  body[data-active-tab="card"] .descriptor-row span {
+    padding: 4px 6px;
+    font-size: 10px;
   }
 
   .slot-wide {
